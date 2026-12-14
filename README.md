@@ -1,4 +1,4 @@
-# Windows offline wheels — Agent + SAJHA (Python 3.12, win_amd64)
+# Windows offline wheels — Agent + SAJHA and wcr (Python 3.12, win_amd64)
 
 Orphan branch, no shared history with `main`. 243 wheels, ~373 MB, every package
 plus all transitive dependencies, resolved for **Windows x64 / CPython 3.12**
@@ -20,6 +20,18 @@ Equivalent manual command:
 
 ```bat
 python -m pip install --no-index --find-links wheels -r requirements.lock.txt
+```
+
+## wcr app
+
+`wcr/` has its own lock (66 packages, exact pins from `wcr\requirements.txt`: dash 4.4.1,
+pandas 3.0.6, duckdb 1.5.6, …). It shares the `wheels/` folder. Use a **separate venv**
+from Agent + SAJHA, because the two pin different pandas/duckdb/plotly versions.
+
+```bat
+py -3.12 -m venv .venv-wcr
+.venv-wcr\Scripts\activate
+wcr\install.bat
 ```
 
 ## Files
