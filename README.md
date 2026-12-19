@@ -55,6 +55,26 @@ linux/install.sh agent-sajha     # or: wcr, data-core  (one venv per set)
 | `linux/wcr` | 66 |
 | `linux/data-core` | 22 |
 
+### Linux installers — `linux/installers/`
+
+| File | What |
+|---|---|
+| `OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz.part-00/01` | Temurin **JDK 25** (25.0.5.1+2), split in 2 (GitHub's 100 MB limit) |
+| `OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz` | Temurin **JRE 21** (21.0.13.1+2) |
+| `cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz` | Standalone **Python 3.13.18** (python-build-standalone) |
+
+Checksums are the publishers' own (Adoptium API, python-build-standalone SHA256SUMS).
+
+```bash
+linux/installers/assemble-and-verify.sh          # rejoins JDK 25, verifies all three
+mkdir -p ~/opt && cd ~/opt
+tar xzf ~/sajha-wheels/linux/installers/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz    # -> jdk-25.0.5.1+2/
+tar xzf ~/sajha-wheels/linux/installers/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz   # -> jdk-21.0.13.1+2-jre/
+tar xzf ~/sajha-wheels/linux/installers/cpython-3.13.18+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz  # -> python/
+export JAVA_HOME=~/opt/jdk-25.0.5.1+2 PATH=~/opt/jdk-25.0.5.1+2/bin:$PATH
+~/opt/python/bin/python3.13 -m venv ~/sajha-wheels/.venv
+```
+
 ## Files
 - `requirements.txt` — the direct packages (input)
 - `requirements.lock.txt` — exact pinned set of all 243 packages (Windows resolution)
