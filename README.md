@@ -75,6 +75,23 @@ export JAVA_HOME=~/opt/jdk-25.0.5.1+2 PATH=~/opt/jdk-25.0.5.1+2/bin:$PATH
 ~/opt/python/bin/python3.13 -m venv ~/sajha-wheels/.venv
 ```
 
+## Windows installers and data-core — `windows/installers/`, `data-core/`
+
+| File | What |
+|---|---|
+| `OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.zip.part-00/01` | Temurin **JDK 25**, zip (no admin needed), split in 2 |
+| `OpenJDK25U-jdk_x64_windows_hotspot_25.0.5.1_2.msi.part-00/01` | Temurin **JDK 25**, installer (admin), split in 2 |
+| `OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip` / `.msi` | Temurin **JRE 21** |
+| `cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only.tar.gz` | Standalone **Python 3.12.16** (no admin; extract with `tar -xzf`) |
+
+```powershell
+cd windows\installers
+powershell -ExecutionPolicy Bypass -File .\assemble-and-verify.ps1   # rejoins JDK 25, verifies all
+```
+
+`data-core\install.bat` installs the data-core set (numpy 2.5.3, pandas 3.0.6, pyarrow, deltalake, …)
+for Windows Python 3.12 from the shared `wheels\` folder. Use its own venv.
+
 ## Files
 - `requirements.txt` — the direct packages (input)
 - `requirements.lock.txt` — exact pinned set of all 243 packages (Windows resolution)
