@@ -113,3 +113,21 @@ pip download --no-deps -d wheels --only-binary=:all: --python-version 3.12 \
 
 Full offline bundles for Consilium (`algowizzzz/enterprise-management-`), with Python 3.11 and the PDF engine:
 see [`consilium/README.md`](consilium/README.md).
+
+## Drishti / riskgpt_analytics main app (Python 3.13, Java 21 JDK)
+
+- `drishti/windows-py313/` and `drishti/linux-py313/`: every wheel for Drishti release i11.3 on Python 3.13 (47 wheels:
+  numpy, pandas, pyarrow, scipy, PyYAML, fastapi, ... and the `drishti_lake-0.10.0` wheel built from source), plus
+  `requirements.txt` (the console) and `python.lock` (the compute lock, hash-checked). Built with Drishti's own
+  `make_wheels.py`; both files resolve offline. Use the folder as the wheels folder:
+
+      py -3.13 -m pip install --no-index --find-links <this folder> -r python.lock
+      py -3.13 -m pip install --no-index --find-links <this folder> -r requirements.txt
+
+- Python 3.13 for Windows: `windows/installers/cpython-3.13.18+20261215-x86_64-pc-windows-msvc-install_only.tar.gz`
+  (extract with `tar -xzf`, then use `python\python.exe`).
+- Java 21 **JDK** (Temurin 21.0.13.1): `windows/installers/OpenJDK21U-jdk_x64_windows_hotspot_21.0.13.1_2.zip` / `.msi`
+  and `linux/installers/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz`, split into parts. Run
+  `assemble-and-verify.ps1` (Windows) or `assemble-and-verify.sh` (Linux) in that folder to rejoin and check them.
+- The server JAR is not here: it is built from the app's source with Maven (`mvnw`), which needs the Maven
+  dependencies offline too.
