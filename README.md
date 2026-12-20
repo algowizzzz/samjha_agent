@@ -131,3 +131,13 @@ see [`consilium/README.md`](consilium/README.md).
   `assemble-and-verify.ps1` (Windows) or `assemble-and-verify.sh` (Linux) in that folder to rejoin and check them.
 - The server JAR is not here: it is built from the app's source with Maven (`mvnw`), which needs the Maven
   dependencies offline too.
+
+## Full SAJHA / Digital Worker set (Windows, Python 3.12)
+
+`sajha-full/` = the Agent + SAJHA list plus the packages Copilot found missing: pytest, respx, croniter,
+python-pptx, PyMuPDF, PyPDF2, pywin32, mcp, defusedxml, yfinance, openbb, holidays, sqlglot, playwright.
+373 packages, resolved with every existing Agent + SAJHA pin kept (duckdb stays 2.0.1; duckdb 1.5.6 is also in `wheels/`).
+The lock resolves offline from `wheels/` alone. Install: `sajha-full\install.bat`.
+
+Playwright's browser is not a wheel and is not included. On Windows, use the installed Edge instead:
+`browser = p.chromium.launch(channel="msedge")`.
