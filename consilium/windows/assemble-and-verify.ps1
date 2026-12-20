@@ -1,0 +1,17 @@
+# Rejoins the split Consilium bundle and checks every file against SHA256SUMS.
+# Run in PowerShell from this folder:  powershell -ExecutionPolicy Bypass -File .\assemble-and-verify.ps1
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+$f = 'consilium-win_amd64-py311.tar.gz'
+if (-not (Test-Path $f)) {
+  $out = [IO.File]::Create((Join-Path $PSScriptRoot $f))
+  Get-ChildItem "$f.part-*" | Sort-Object Name | ForEach-Object { $b = [IO.File]::ReadAllBytes($_.FullName); $out.Write($b, 0, $b.Length) }
+  $out.Close()
+}
+$bad = 0
+Get-Content SHA256SUMS | ForEach-Object {
+  $hash, $name = $_ -split '\s+\*?', 2
+  $actual = (Get-FileHash $name -Algorithm SHA256).Hash.ToLower()
+  if ($actual -eq $hash) { "OK    $name" } else { "BAD   $name"; $bad++ }
+}
+if ($bad) { throw "$bad file(s) failed the checksum" }

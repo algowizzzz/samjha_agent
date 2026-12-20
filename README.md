@@ -108,3 +108,8 @@ uv pip compile requirements.txt --python-version 3.12 --python-platform x86_64-p
 pip download --no-deps -d wheels --only-binary=:all: --python-version 3.12 \
   --platform win_amd64 --implementation cp --abi cp312 -r requirements.lock.txt
 ```
+
+## Consilium (Frappe, Windows and Linux)
+
+Full offline bundles for Consilium (`algowizzzz/enterprise-management-`), with Python 3.11 and the PDF engine:
+see [`consilium/README.md`](consilium/README.md).
