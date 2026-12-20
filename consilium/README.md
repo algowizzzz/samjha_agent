@@ -43,11 +43,38 @@ cp consilium-bundle/install/consilium.conf.example consilium.conf    # edit it
 consilium-bundle/install/install.sh --config consilium.conf --bundle consilium-linux_x86_64-py311.tar.gz
 ```
 
-## Not included (install separately, none are on GitHub)
+## PostgreSQL 16 and Redis (included)
 
-- **PostgreSQL 13+ (16 recommended)**: the EDB installer on Windows, the distribution package on Linux.
-- **Redis**: Memurai on Windows (there is no official Windows Redis), `redis-server` on Linux. Two databases on one
-  server is enough (`/0` for the cache, `/1` for the queue).
+| File | What | Source |
+|---|---|---|
+| `windows/postgresql-16.16.0-x86_64-pc-windows-msvc.zip` | portable PostgreSQL 16.16, no installer | theseus-rs/postgresql-binaries (checksum matches theirs) |
+| `windows/Redis-8.12.2-Windows-x64-msys2-with-Service.zip` | Redis 8.12.2 for Windows, can run as a service | redis-windows/redis-windows (community build) |
+| `linux/postgresql-16.16.0-x86_64-unknown-linux-gnu.tar.gz` | portable PostgreSQL 16.16; needs glibc 2.34+ (RHEL 9, Ubuntu 22.04+) | theseus-rs/postgresql-binaries (checksum matches theirs) |
+| `linux/redis-8.12.2-x86_64-linux-static.tar.gz` | Redis 8.12.2, fully static (any x86_64 Linux) | built from redis/redis 8.12.2 source with musl |
+
+These are community builds, not the vendors' own installers. Check they are allowed where you install them.
+
+Windows, start both (PowerShell):
+
+```powershell
+Expand-Archive postgresql-16.16.0-x86_64-pc-windows-msvc.zip C:\pgsql
+$pg = "C:\pgsql\postgresql-16.16.0-x86_64-pc-windows-msvc\bin"
+& "$pg\initdb.exe" -D C:\pgsql\data -U postgres -A scram-sha-256 -W     # asks for the postgres password
+& "$pg\pg_ctl.exe" -D C:\pgsql\data -l C:\pgsql\log.txt start
+Expand-Archive Redis-8.12.2-Windows-x64-msys2-with-Service.zip C:\redis
+C:\redis\Redis-8.12.2-Windows-x64-msys2-with-Service\redis-server.exe    # or install RedisService.exe as a service (see its README.md)
+```
+
+Linux (as a normal user, not root):
+
+```bash
+tar -xzf postgresql-16.16.0-x86_64-unknown-linux-gnu.tar.gz -C ~/
+PG=~/postgresql-16.16.0-x86_64-unknown-linux-gnu/bin
+$PG/initdb -D ~/pgdata -U postgres -A scram-sha-256 -W && $PG/pg_ctl -D ~/pgdata -l ~/pg.log start
+tar -xzf redis-8.12.2-x86_64-linux-static.tar.gz -C ~/ && ~/redis-8.12.2-x86_64-linux-static/redis-server --daemonize yes
+```
+
+Frappe uses two Redis databases on the one server: `redis://127.0.0.1:6379/0` (cache) and `/1` (queue).
 
 See `docs/DEPLOYMENT.md` and `docs/RUNBOOK.md` in `enterprise-management-` for the full procedure.
 

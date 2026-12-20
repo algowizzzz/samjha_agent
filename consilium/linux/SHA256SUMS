@@ -1,2 +1,4 @@
 90def89e2c9da2beefb6fea990a3871b380e7bfe444534226b77420680808c16  consilium-linux_x86_64-py311.tar.gz
 ef9f5f57239a37e2b2cb0d8b46224e0d42726a6cf052eb66031674138bc35388  cpython-3.11.18+20261215-x86_64-unknown-linux-gnu-install_only.tar.gz
+f668fbc685cdcb71d6a82f57035bed7d97b059e2d8a1d3adf317ec36c5e861d2  postgresql-16.16.0-x86_64-unknown-linux-gnu.tar.gz
+15da1e1c1f815e218521e1d810a6170c6365632592a41289688a094cad91198d  redis-8.12.2-x86_64-linux-static.tar.gz
